@@ -6,7 +6,7 @@ use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('dashboard');
 
 // Tela de login
 Route::get('/login', [AuthController::class, 'index'])->name('login');

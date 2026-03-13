@@ -22,37 +22,69 @@
 
     <body>
 
-        <div class="flex flex-col h-screen bg-blue-400">
-            <h1> Cadastrar usuario </h1>
-            <br><br>
+        <div class = "main-container">
+            <header class="header">
+                <div class="content-header">
+                    <h2 class="title-logo"> <a href=" {{ route('dashboard') }} "> Cadastro </a></h2>
+                    <ul class="list-nav-link">
+                        <li> <a href="#" class="nav-link">                        Usuarios </a></li>
+                        <li> <a href="{{ route('dashboard') }}" class="nav-link"> Sair     </a></li>
+                    </ul>
+                </div>
+                
+            </header> 
 
-            @if (session('sucess'))
-                <p>
-                    {{session('sucess')}}
-                </p>
-            @endif
+            <div class="content">
+                <div class="content-title">
+                    <h1 class="page-title"> Cadastrar Usuario </h1>
+                    <a href="#" class="btn-primary"> Listar</a>  
+                </div>
 
-            @if (session('error'))
-                <p>
-                    {{session('error')}}
-                </p>
-            @endif
+                @if (session('sucess'))
+                    <div class="alert-success"> 
+                        {{session('sucess')}}
+                    </div>
+                
+                @endif
 
-            <form action="{{ route('user.store')}} " method="POST">
+                @if (session('error'))
+                    <div class="alert-error"> 
+                        {{session('error')}}
+                    </div>
+                @endif
+
+
+
+
+            <form action="{{ route('user.store')}} " method="POST" class="form-container">
                 @csrf 
 
-                <label for="name">Nome:</label>
-                <input type="text" name="name" id="name" placeholder="Nome Completo..." value="{{ old('name') }}" required><br><br>
+                <div class="mb-4"> 
+                    <label for="name" class="form-label"> Nome: </label>
+                    <input type="text" name="name" id="name" class="form-input" placeholder="Completo..." value="{{ old('name') }}" required>
+                </div>
 
-                <label for="email">E-mail:</label>
-                <input type="email" name="email" id="email" placeholder="E-mail..." value="{{ old('email') }}" required><br><br>
+                <div class="mb-4"> 
+                    <label for="email" class="form-label">E-mail: </label>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="E-mail..." value="{{ old('email') }}" required>
+                </div>
 
-                <label for="password">Senha:</label>
-                <input type="password" name="password" id="password" placeholder="Digite Sua Senha..." value="{{ old('password') }}" required><br><br>
+                <div class="mb-4"> 
+                    <label for="password" class="form-label"> Senha: </label>
+                    <input type="password" name="password" id="password" class="form-input" placeholder="Digite Sua Senha..." value="{{ old('password') }}" required>
+                </div>
 
-                <button type="submit"> Cadastrar </button>
+
+                <button type="submit" class="btn-sucess"> Cadastrar </button>
             
             </form>
+
+            </div>
+
+
+
+
+            
 
         </div>
     </body>
